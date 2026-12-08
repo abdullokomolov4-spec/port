@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saidabdulloh — Full-Stack & Frontend Web Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0f1c',
+            slateCard: '#111827',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0f1c;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism & subtle glow */
+    .glass {
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-hover {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-hover:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.2);
+      transform: translateY(-6px);
+    }
+
+    /* Reveal on scroll animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Background Ambient Glows -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-500/15 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <a href="#bosh-sahifa" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+          S
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white">Saidabdulloh<span class="text-sky-400">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#bosh-sahifa" class="hover:text-sky-400 transition-colors">Bosh sahifa</a>
+        <a href="#loyihalar" class="hover:text-sky-400 transition-colors">Loyihalar</a>
+        <a href="#xizmatlar" class="hover:text-sky-400 transition-colors">Xizmatlar</a>
+        <a href="#buyurtma" class="hover:text-sky-400 transition-colors">Buyurtma berish</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#buyurtma" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transition-all active:scale-95">
+          Bog'lanish
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Menyuni ochish" class="md:hidden p-2 rounded-xl glass text-slate-200 hover:text-sky-400 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0a0f1c]/95 backdrop-blur-xl px-4 py-4 space-y-3">
+      <a href="#bosh-sahifa" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-sky-400">Bosh sahifa</a>
+      <a href="#loyihalar" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-sky-400">Loyihalar</a>
+      <a href="#xizmatlar" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-white/5 hover:text-sky-400">Xizmatlar</a>
+      <a href="#buyurtma" class="block py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-center font-semibold">Buyurtma berish</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="bosh-sahifa" class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-4xl mx-auto reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-medium text-sky-300 mb-6 border border-sky-500/20">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Yangi loyihalar uchun ochiqman
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+        Zamonaviy <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Web-Saytlar</span> va Raqamli Yechimlar
+      </h1>
+
+      <p class="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+        Assalomu alaykum! Men <strong class="text-white font-semibold">Saidabdulloh</strong> — Full-Stack & Frontend dasturchiman. Biznesingiz uchun tezkor, 100% moslashuvchan (responsive) veb-saytlar, internet-do'konlar va Telegram bot integratsiyasiga ega tizimlarni yarataman.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#loyihalar" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all active:scale-95 flex items-center justify-center gap-2">
+          Loyihalarni ko'rish
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#buyurtma" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass hover:bg-white/10 text-white font-semibold transition-all active:scale-95 flex items-center justify-center gap-2">
+          Buyurtma berish
+          <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto">
+        <div class="glass rounded-2xl p-6 text-center glass-hover">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1">15+</div>
+          <div class="text-sm text-slate-400">Tayyor Loyihalar</div>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center glass-hover">
+          <div class="text-3xl sm:text-4xl font-extrabold text-sky-400 mb-1">100%</div>
+          <div class="text-sm text-slate-400">Responsive Dizayn</div>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center glass-hover">
+          <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 mb-1">24/7</div>
+          <div class="text-sm text-slate-400">Tezkor Yetkazib Berish</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Projects Section -->
+  <section id="loyihalar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+      <div>
+        <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Mening Loyihalarim</h2>
+        <p class="text-slate-400 mt-2 max-w-xl">Turli sohalar uchun yaratilgan real va ishchi veb-saytlar to'plami.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-white shadow-lg shadow-sky-500/25 transition-all">Barchasi</button>
+        <button data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">E-commerce</button>
+        <button data-filter="business" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">Biznes & Xizmatlar</button>
+        <button data-filter="platform" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">Platformalar</button>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Cards injected via JS for clean maintainability -->
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="xizmatlar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Xizmatlar</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Nimalarni Taklif Qilaman?</h2>
+      <p class="text-slate-400 mt-3">Har bir loyiha zamonaviy texnologiyalar va foydalanuvchi qulayligi asosida ishlab chiqiladi.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      <div class="glass rounded-2xl p-8 glass-hover">
+        <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Landing Page & Korporativ Saytlar</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Kompaniyangiz yoki shaxsiy brendingiz uchun yuqori konversiyali, tezkor va chiroyli dizayndagi veb-saytlar.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-8 glass-hover">
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Internet Do'konlar (E-commerce)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Mahsulotlar katalogi, savatcha, filtrlar va to'g'ridan-to'g'ri Telegram orqali buyurtma qabul qilish tizimlari.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-8 glass-hover">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Telegram Bot & Web App</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Saytdan tushgan barcha arizalarni avtomatik tarzda Telegram guruhingizga yoki botingizga yo'naltirish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order / Contact Form Section -->
+  <section id="buyurtma" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <div class="glass rounded-3xl p-6 sm:p-10 md:p-12 border border-white/10 shadow-2xl reveal">
+      <div class="text-center mb-8">
+        <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Aloqa & Buyurtma</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Loyiha Buyurtma Qilish</h2>
+        <p class="text-slate-400 mt-2 text-sm sm:text-base">Ma'lumotlaringizni qoldiring, tez orada siz bilan bog'lanaman.</p>
+      </div>
+
+      <form id="orderForm" class="space-y-6" novalidate>
+        <!-- Service Type -->
+        <div>
+          <label for="serviceType" class="block text-sm font-medium text-slate-300 mb-2">Xizmat / Loyiha turi</label>
+          <select id="serviceType" required class="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1c]/80 border border-white/10 text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all">
+            <option value="Landing Page">Landing Page</option>
+            <option value="Internet Do'kon (E-commerce)">Internet Do'kon (E-commerce)</option>
+            <option value="O'quv Markaz / Maktab sayti">O'quv Markaz / Maktab sayti</option>
+            <option value="Telegram Bot tizimi">Telegram Bot tizimi</option>
+            <option value="Kasalxona / Apteka tizimi">Kasalxona / Apteka tizimi</option>
+            <option value="Avto / Ko'chmas mulk portali">Avto / Ko'chmas mulk portali</option>
+            <option value="Maxsus Web Platforma">Maxsus Web Platforma</option>
+          </select>
+        </div>
+
+        <!-- First Name & Last Name (Letters Only) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="firstName" class="block text-sm font-medium text-slate-300 mb-2">Ismingiz <span class="text-sky-400 text-xs">(faqat harflar)</span></label>
+            <input type="text" id="firstName" placeholder="Masalan: Saidabdulloh" required
+              class="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1c]/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all" />
+          </div>
+          <div>
+            <label for="lastName" class="block text-sm font-medium text-slate-300 mb-2">Familiyangiz <span class="text-sky-400 text-xs">(faqat harflar)</span></label>
+            <input type="text" id="lastName" placeholder="Masalan: Karimov" required
+              class="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1c]/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all" />
+          </div>
+        </div>
+
+        <!-- Phone Number with Dynamic Country Flag -->
+        <div>
+          <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">Telefon raqamingiz <span class="text-sky-400 text-xs">(faqat raqamlar)</span></label>
+          <div class="relative flex items-center">
+            <div id="countryBadge" class="absolute left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-sm select-none pointer-events-none">
+              <span id="countryFlag" class="text-lg leading-none">🇺🇿</span>
+              <span id="countryName" class="text-xs text-slate-300 hidden sm:inline">O'zbekiston</span>
+            </div>
+            <input type="tel" id="phone" value="+998" placeholder="+998901234567" required
+              class="w-full pl-24 sm:pl-36 pr-4 py-3.5 rounded-xl bg-[#0a0f1c]/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all font-mono" />
+          </div>
+        </div>
+
+        <!-- City & Geolocation -->
+        <div>
+          <label for="city" class="block text-sm font-medium text-slate-300 mb-2">Shahar / Hudud</label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <select id="city" class="flex-1 px-4 py-3.5 rounded-xl bg-[#0a0f1c]/80 border border-white/10 text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all">
+              <option value="Toshkent">Toshkent</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Farg'ona">Farg'ona</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Xorazm">Xorazm</option>
+              <option value="Qashqadaryo">Qashqadaryo</option>
+              <option value="Surxondaryo">Surxondaryo</option>
+              <option value="Jizzax">Jizzax</option>
+              <option value="Sirdaryo">Sirdaryo</option>
+              <option value="Navoiy">Navoiy</option>
+              <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+            </select>
+
+            <button type="button" id="locationBtn" class="px-5 py-3.5 rounded-xl glass hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 whitespace-nowrap">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Lokatsiya tashlash</span>
+            </button>
+          </div>
+          <div id="locationStatus" class="hidden mt-2.5 text-xs text-emerald-400 flex items-center gap-1.5"></div>
+        </div>
+
+        <!-- Additional Notes -->
+        <div>
+          <label for="notes" class="block text-sm font-medium text-slate-300 mb-2">Qo'shimcha izoh (ixtiyoriy)</label>
+          <textarea id="notes" rows="3" placeholder="Loyihangiz haqida qisqacha ma'lumot yozing..."
+            class="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1c]/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all resize-none"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+          <span>Buyurtmani yuborish</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10 px-4 text-center text-slate-500 text-sm">
+    <p>&copy; <span id="year"></span> <strong class="text-slate-300">Saidabdulloh</strong>. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm w-full glass rounded-2xl p-4 border shadow-2xl transition-all duration-300 transform translate-y-4 opacity-0">
+    <div class="flex items-start gap-3">
+      <div id="toastIcon" class="mt-0.5"></div>
+      <div class="flex-1">
+        <h4 id="toastTitle" class="text-sm font-bold text-white"></h4>
+        <p id="toastMessage" class="text-xs text-slate-300 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Fallback SVG generator for images
+    function getFallbackImage(title) {
+      const encoded = encodeURIComponent(title);
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%230f172a"/><stop offset="100%" stop-color="%231e293b"/></linearGradient></defs><rect width="800" height="500" fill="url(%23g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2338bdf8" font-family="sans-serif" font-size="28" font-weight="bold">${encoded}</text></svg>`;
+    }
+
+    // 15 Portfolio Projects Data
+    const projects = [
+      {
+        title: "Avtomobillar Ko'rgazmasi",
+        category: "business",
+        categoryLabel: "Landing Page",
+        desc: "Zamonaviy avtomobillar ko'rgazmasi uchun premium landing page.",
+        url: "https://avtomabillarkorgazmasi.vercel.app",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Apple Store Clone",
+        category: "ecommerce",
+        categoryLabel: "Apple Sayti",
+        desc: "Apple mahsulotlari uchun minimalist va nafis internet-do'kon.",
+        url: "https://abdulloproject.netlify.app",
+        img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Burger Andijon",
+        category: "ecommerce",
+        categoryLabel: "Fast Food",
+        desc: "Tezkor ovqatlanish tarmog'i uchun onlayn buyurtma va menyu sayti.",
+        url: "https://burgerandijon.netlify.app",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Align O'quv Markazi",
+        category: "business",
+        categoryLabel: "O'quv Markaz",
+        desc: "Zamonaviy kasblar va tillarni o'rgatuvchi o'quv markazi platformasi.",
+        url: "https://align0111.netlify.app",
+        img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Telegram Bot Tizimi",
+        category: "platform",
+        categoryLabel: "Telegram Bot",
+        desc: "Biznes jarayonlarini avtomatlashtiruvchi Telegram bot integratsiyasi.",
+        url: "https://align0111.netlify.app",
+        img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Zamonaviy Kasalxona",
+        category: "business",
+        categoryLabel: "Kasalxona",
+        desc: "Shifokor qabuliga yozilish va tibbiy xizmatlar haqida ma'lumot portali.",
+        url: "https://kasalxona-eosin.vercel.app",
+        img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Play O'yin Platformasi",
+        category: "platform",
+        categoryLabel: "O'yin Platformasi",
+        desc: "Geymerlar uchun interaktiv o'yinlar va turnirlar veb-platformasi.",
+        url: "https://play-chi-eight.vercel.app/",
+        img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Onlayn Apteka",
+        category: "ecommerce",
+        categoryLabel: "Apteka",
+        desc: "Dori-darmonlarni qidirish va uyga yetkazib berish xizmati.",
+        url: "https://apteka-nine.vercel.app",
+        img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Avto Nomer Auksioni",
+        category: "platform",
+        categoryLabel: "Avto Nomer",
+        desc: "Chiroyli avtoraqamlarni tanlash va sotib olish platformasi.",
+        url: "https://raqam-rho.vercel.app",
+        img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Parfyumeriya Do'koni",
+        category: "ecommerce",
+        categoryLabel: "Parfyumeriya",
+        desc: "Original atirlar va kosmetika mahsulotlari onlayn do'koni.",
+        url: "https://parfurem0111.netlify.app",
+        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Ayollar Kiyim Do'koni",
+        category: "ecommerce",
+        categoryLabel: "Ayollar Kiyimi",
+        desc: "Zamonaviy ayollar liboslari katalogi va onlayn savdo sayti.",
+        url: "https://ayollarkiymi.vercel.app",
+        img: "https://images.unsplash.com/photo-1483985988635-76728e1935b8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Erkaklar Kiyim Do'koni",
+        category: "ecommerce",
+        categoryLabel: "Erkaklar Kiyimi",
+        desc: "Klassik va sport uslubidagi erkaklar kiyimlari do'koni.",
+        url: "https://erkaklarkiyimdokonii.vercel.app",
+        img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Avtoelon Portal",
+        category: "platform",
+        categoryLabel: "Avtoelon",
+        desc: "Avtomobillar oldi-sotdisi uchun qulay e'lonlar taxtasi.",
+        url: "https://avtoelon-pi.vercel.app",
+        img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Ijara Kvartira",
+        category: "platform",
+        categoryLabel: "Ijara Kvartira",
+        desc: "Kvartira va uylarni ijaraga olish hamda berish portali.",
+        url: "https://ijara-rose.vercel.app",
+        img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Maktab Web-Sayti",
+        category: "business",
+        categoryLabel: "Maktab",
+        desc: "Ta'lim muassasasi yangiliklari, dars jadvali va o'quvchilar portali.",
+        url: "https://maktab-olive.vercel.app",
+        img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderProjects(filter = 'all') {
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+      filtered.forEach((proj) => {
+        const card = document.createElement('a');
+        card.href = proj.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.className = 'group glass rounded-2xl overflow-hidden glass-hover flex flex-col';
+
+        card.innerHTML = `
+          <div class="relative h-52 overflow-hidden bg-slate-900">
+            <img src="${proj.img}" alt="${proj.title}" loading="lazy"
+              onerror="this.onerror=null; this.src='${getFallbackImage(proj.title)}';"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] via-[#0a0f1c]/30 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-[#0a0f1c]/80 backdrop-blur-md border border-white/10 text-xs font-semibold text-sky-300">
+              ${proj.categoryLabel}
+            </span>
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="px-4 py-2 rounded-xl bg-sky-500 text-white text-sm font-semibold shadow-lg flex items-center gap-1.5">
+                Saytga o'tish
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white group-hover:text-sky-400 transition-colors">${proj.title}</h3>
+              <p class="text-sm text-slate-400 mt-2 line-clamp-2">${proj.desc}</p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+              <span class="truncate max-w-[200px]">${proj.url.replace(/^https?:\/\//, '')}</span>
+              <span class="text-sky-400 font-semibold group-hover:translate-x-1 transition-transform">Ochish &rarr;</span>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    renderProjects('all');
+
+    // Filter tabs logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+          b.classList.add('glass', 'text-slate-300');
+        });
+        btn.classList.remove('glass', 'text-slate-300');
+        btn.classList.add('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Form Validation: Letters only for First Name & Last Name
+    const lettersOnlyRegex = /[^a-zA-Z\u0400-\u04FF\s'‘’`]/g;
+    ['firstName', 'lastName'].forEach(id => {
+      const input = document.getElementById(id);
+      input.addEventListener('input', (e) => {
+        const cleaned = e.target.value.replace(lettersOnlyRegex, '');
+        if (e.target.value !== cleaned) {
+          e.target.value = cleaned;
+        }
+      });
+    });
+
+    // Form Validation: Phone numbers only + Dynamic Country Flag
+    const phoneInput = document.getElementById('phone');
+    const countryFlag = document.getElementById('countryFlag');
+    const countryName = document.getElementById('countryName');
+
+    const countryCodes = [
+      { code: '+998', flag: '🇺🇿', name: "O'zbekiston" },
+      { code: '+992', flag: '🇹🇯', name: 'Tojikiston' },
+      { code: '+996', flag: '🇰🇬', name: "Qirg'iziston" },
+      { code: '+994', flag: '🇦🇿', name: 'Ozarbayjon' },
+      { code: '+971', flag: '🇦🇪', name: 'BAA' },
+      { code: '+90',  flag: '🇹🇷', name: 'Turkiya' },
+      { code: '+44',  flag: '🇬🇧', name: 'Buyuk Britaniya' },
+      { code: '+49',  flag: '🇩🇪', name: 'Germaniya' },
+      { code: '+82',  flag: '🇰🇷', name: 'Janubiy Koreya' },
+      { code: '+7',   flag: '🇷🇺', name: 'Rossiya' },
+      { code: '+1',   flag: '🇺🇸', name: 'AQSH' }
+    ];
+
+    function updateCountryFlag(val) {
+      const match = countryCodes.find(c => val.startsWith(c.code));
+      if (match) {
+        countryFlag.textContent = match.flag;
+        countryName.textContent = match.name;
+      } else {
+        countryFlag.textContent = '🌍';
+        countryName.textContent = 'Boshqa';
+      }
+    }
+
+    phoneInput.addEventListener('input', (e) => {
+      let val = e.target.value;
+      // Keep only leading + and digits
+      const hasPlus = val.startsWith('+');
+      val = val.replace(/[^\d]/g, '');
+      e.target.value = (hasPlus ? '+' : '') + val;
+      updateCountryFlag(e.target.value);
+    });
+
+    // Geolocation ("Lokatsiya tashlash")
+    let capturedLocationUrl = '';
+    const locationBtn = document.getElementById('locationBtn');
+    const locationStatus = document.getElementById('locationStatus');
+
+    locationBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showToast('Xatolik', "Brauzeringiz geolokatsiyani qo'llab-quvvatlamaydi.", 'error');
+        return;
+      }
+
+      locationBtn.disabled = true;
+      locationBtn.querySelector('span').textContent = 'Aniqlanmoqda...';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          capturedLocationUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
+          locationStatus.classList.remove('hidden');
+          locationStatus.innerHTML = `✅ Lokatsiya aniqlandi: <a href="${capturedLocationUrl}" target="_blank" class="underline hover:text-emerald-300">Xaritada ko'rish</a>`;
+          locationBtn.disabled = false;
+          locationBtn.querySelector('span').textContent = 'Lokatsiya olindi';
+          showToast('Muvaffaqiyatli', 'Joylashuvingiz muvaffaqiyatli biriktirildi!', 'success');
+        },
+        () => {
+          locationBtn.disabled = false;
+          locationBtn.querySelector('span').textContent = 'Lokatsiya tashlash';
+          showToast('Xatolik', "Lokatsiyani olishga ruxsat berilmadi.", 'error');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    // Toast notification helper
+    function showToast(title, message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+
+      if (type === 'success') {
+        toast.classList.remove('border-rose-500/40');
+        toast.classList.add('border-emerald-500/40');
+        toastIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else {
+        toast.classList.remove('border-emerald-500/40');
+        toast.classList.add('border-rose-500/40');
+        toastIcon.innerHTML = `<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      }
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 4000);
+    }
+
+    // Telegram Bot Submission
+    const BOT_TOKEN = '9165921765:AAH8tGQ5rQ4nN0Pa7ou9kQ1x3hg2Q1b0YJE';
+    const CHAT_ID = '-1006098700169';
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const serviceType = document.getElementById('serviceType').value;
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const city = document.getElementById('city').value;
+      const notes = document.getElementById('notes').value.trim();
+      const submitBtn = document.getElementById('submitBtn');
+
+      if (!firstName || !lastName || phone.length < 7) {
+        showToast('Diqqat!', "Iltimos, ism, familiya va telefon raqamingizni to'liq kiriting.", 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Yuborilmoqda...</span>`;
+
+      const text = `
+🚀 <b>Yangi Buyurtma!</b>
+
+👤 <b>Ism:</b> ${firstName}
+👥 <b>Familiya:</b> ${lastName}
+📞 <b>Telefon:</b> ${phone} (${countryFlag.textContent} ${countryName.textContent})
+💼 <b>Xizmat turi:</b> ${serviceType}
+📍 <b>Shahar:</b> ${city}
+${capturedLocationUrl ? `🗺 <b>Lokatsiya:</b> <a href="${capturedLocationUrl}">Xaritada ko'rish</a>\n` : ''}📝 <b>Izoh:</b> ${notes || "Yo'q"}
+      `.trim();
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text,
+            parse_mode: 'HTML',
+            disable_web_page_preview: true
+          })
+        });
+
+        if (!res.ok) throw new Error('Telegram API xatosi');
+
+        showToast('Buyurtma yuborildi!', "Ma'lumotlaringiz muvaffaqiyatli qabul qilindi. Tez orada bog'lanamiz!", 'success');
+        document.getElementById('orderForm').reset();
+        phoneInput.value = '+998';
+        updateCountryFlag('+998');
+        capturedLocationUrl = '';
+        locationStatus.classList.add('hidden');
+        locationBtn.querySelector('span').textContent = 'Lokatsiya tashlash';
+      } catch (err) {
+        showToast('Xatolik yuz berdi', "Buyurtmani yuborishda muammo bo'ldi. Qaytadan urinib ko'ring.", 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Buyurtmani yuborish</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`;
+      }
+    });
+  </script>
+</body>
+</html>
